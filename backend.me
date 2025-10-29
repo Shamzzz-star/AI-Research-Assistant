@@ -1,0 +1,31 @@
+backend/
+│── app/
+│   ├── main.py               # FastAPI entrypoint, includes routers
+│   ├── db.py                 # SQLAlchemy setup (engine, Base, get_db)
+│   ├── config.py             # later for env vars (SECRET_KEY, DB_URL, etc.)
+│   │
+│   ├── auth/                 # Authentication module
+│   │   ├── models.py         # User model (SQLAlchemy)
+│   │   ├── routes.py         # Signup, login, get current user
+│   │   ├── utils.py          # Hashing + JWT helpers
+│   │
+│   ├── papers/               # Paper fetching / storage
+│   │   ├── models.py         # Paper model
+│   │   ├── routes.py         # Endpoints for paper search/fetch
+│   │   ├── services.py       # Functions to call arXiv API, store papers
+│   │
+│   ├── feed/                 # Personalized feed
+│   │   ├── routes.py         # /feed endpoint
+│   │   ├── recommender.py    # Recommendation logic (keywords/embeddings)
+│   │
+│   ├── chat/                 # Chat with paper
+│   │   ├── routes.py         # Chat endpoints
+│   │   ├── llm_service.py    # Wrapper for Ollama / OpenAI API
+│   │   ├── embeddings.py     # Embedding + similarity functions
+│   │
+│   └── utils/                # Common utilities
+│       ├── logger.py         # Optional logging setup
+│       ├── pdf_parser.py     # Helper to extract text from PDF
+│
+├── requirements.txt
+└── README.md
